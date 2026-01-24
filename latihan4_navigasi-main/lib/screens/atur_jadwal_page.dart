@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:http/http.dart' as http;
@@ -22,7 +21,7 @@ class _AturJadwalPageState extends State<AturJadwalPage> {
   List<Jadwal> _jadwal = [];
   List<MataKuliah> _mataKuliah = [];
 
-  String? _selectedMK;
+  MataKuliah? _selectedMK;
   DateTime? _selectedDate;
   TimeOfDay? _selectedTime;
 
@@ -34,26 +33,39 @@ class _AturJadwalPageState extends State<AturJadwalPage> {
     _loadJadwal();
   }
 
-  // ================= API GET =================
+  // ================= LOAD MATA KULIAH (SAMA DENGAN INPUT MK DOSEN) =================
   Future<void> _loadMataKuliah() async {
-    final response = await http.get(
-      Uri.parse('http://10.0.2.2/flutter_api/get_mata_kuliah.php'),
-    );
+  final response = await http.get(
+    Uri.parse(
+      'http://10.0.2.2/flutter_api/get_mk.php?user_id=${widget.user.id}',
+    ),
+  );
 
-    final data = json.decode(response.body);
+  debugPrint('RAW RESPONSE: ${response.body}'); // 🔥 PENTING
 
-    if (data['success'] == true) {
-      setState(() {
-        _mataKuliah = (data['data'] as List)
-            .map((e) => MataKuliah.fromJson(e))
-            .toList();
-      });
-    }
+  final data = json.decode(response.body);
+
+  debugPrint('SUCCESS: ${data['success']}');
+  debugPrint('DATA: ${data['data']}');
+
+  if (data['success'] == true) {
+    setState(() {
+      _mataKuliah = (data['data'] as List)
+          .map((e) => MataKuliah.fromJson(e))
+          .toList();
+    });
+
+    debugPrint('JUMLAH MK: ${_mataKuliah.length}');
   }
+}
 
+
+  // ================= LOAD JADWAL =================
   Future<void> _loadJadwal() async {
     final response = await http.get(
-      Uri.parse('http://10.0.2.2/flutter_api/get_jadwal.php?user_id=2'),
+      Uri.parse(
+        'http://10.0.2.2/flutter_api/get_jadwal.php?user_id=${widget.user.id}',
+      ),
     );
 
     final data = json.decode(response.body);
@@ -67,7 +79,7 @@ class _AturJadwalPageState extends State<AturJadwalPage> {
     }
   }
 
-  // ================= DATE & TIME =================
+  // ================= DATE =================
   Future<void> _selectDate(BuildContext context) async {
     final picked = await showDatePicker(
       context: context,
@@ -81,6 +93,7 @@ class _AturJadwalPageState extends State<AturJadwalPage> {
     }
   }
 
+  // ================= TIME =================
   Future<void> _selectTime(BuildContext context) async {
     final picked = await showTimePicker(
       context: context,
@@ -94,20 +107,20 @@ class _AturJadwalPageState extends State<AturJadwalPage> {
 
   // ================= ADD JADWAL =================
   Future<void> _addJadwal() async {
-    if (_selectedMK == null || _selectedDate == null || _selectedTime == null) {
+    if (_selectedMK == null ||
+        _selectedDate == null ||
+        _selectedTime == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Isi semua field')),
       );
       return;
     }
 
-    final mk = _mataKuliah.firstWhere((e) => e.nama == _selectedMK);
-
     final response = await http.post(
       Uri.parse('http://10.0.2.2/flutter_api/add_jadwal.php'),
       body: {
-        'user_id': '2', // nanti ambil dari login
-        'mata_kuliah_id': mk.id.toString(),
+        'user_id': widget.user.id.toString(),
+        'mata_kuliah_id': _selectedMK!.id.toString(),
         'tanggal': DateFormat('yyyy-MM-dd').format(_selectedDate!),
         'waktu': _selectedTime!.format(context),
       },
@@ -141,23 +154,30 @@ class _AturJadwalPageState extends State<AturJadwalPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Atur Jadwal'), centerTitle: true),
+      appBar: AppBar(
+        title: const Text('Atur Jadwal'),
+        centerTitle: true,
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            DropdownButtonFormField<String>(
+            // ===== DROPDOWN MK =====
+            DropdownButtonFormField<MataKuliah>(
               value: _selectedMK,
               hint: const Text('Pilih Mata Kuliah'),
               items: _mataKuliah.map((mk) {
-                return DropdownMenuItem(
-                  value: mk.nama,
-                  child: Text(mk.nama),
+                return DropdownMenuItem<MataKuliah>(
+                  value: mk,
+                  child: Text('${mk.namaMk} (${mk.sks} SKS)'),
                 );
               }).toList(),
               onChanged: (val) => setState(() => _selectedMK = val),
             ),
-            const SizedBox(height: 10),
+
+            const SizedBox(height: 12),
+
+            // ===== DATE TIME =====
             Row(
               children: [
                 Expanded(
@@ -166,11 +186,12 @@ class _AturJadwalPageState extends State<AturJadwalPage> {
                     child: Text(
                       _selectedDate == null
                           ? 'Pilih Tanggal'
-                          : DateFormat('yyyy-MM-dd').format(_selectedDate!),
+                          : DateFormat('yyyy-MM-dd')
+                              .format(_selectedDate!),
                     ),
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: 8),
                 Expanded(
                   child: ElevatedButton(
                     onPressed: () => _selectTime(context),
@@ -181,7 +202,7 @@ class _AturJadwalPageState extends State<AturJadwalPage> {
                     ),
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: 8),
                 Expanded(
                   child: ElevatedButton(
                     onPressed: _addJadwal,
@@ -190,18 +211,26 @@ class _AturJadwalPageState extends State<AturJadwalPage> {
                 ),
               ],
             ),
+
             const SizedBox(height: 20),
+
+            // ===== LIST JADWAL =====
             Expanded(
-              child: ListView.builder(
-                itemCount: _jadwal.length,
-                itemBuilder: (context, i) {
-                  final j = _jadwal[i];
-                  return ListTile(
-                    title: Text(j.mataKuliah),
-                    subtitle: Text('${j.tanggal} • ${j.waktu}'),
-                  );
-                },
-              ),
+              child: _jadwal.isEmpty
+                  ? const Center(child: Text('Belum ada jadwal'))
+                  : ListView.builder(
+                      itemCount: _jadwal.length,
+                      itemBuilder: (context, i) {
+                        final j = _jadwal[i];
+                        return Card(
+                          child: ListTile(
+                            title: Text(j.mataKuliah),
+                            subtitle:
+                                Text('${j.tanggal} • ${j.waktu}'),
+                          ),
+                        );
+                      },
+                    ),
             ),
           ],
         ),

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import '../models/data_models.dart';
-import '../models/data_manager.dart';
 
 class ProfilPage extends StatefulWidget {
   final User user;
@@ -25,94 +24,76 @@ class _ProfilPageState extends State<ProfilPage> {
   final TextEditingController _jurusanController = TextEditingController();
   final TextEditingController _semesterController = TextEditingController();
 
+  final String baseUrl = 'http://127.0.0.1/flutter_api';
+
   @override
   void initState() {
     super.initState();
-    _loadData();
+    _loadProfil();
   }
 
   // ================= LOAD PROFIL =================
-  Future<void> _loadData() async {
+  Future<void> _loadProfil() async {
     try {
-      final baseUrl = 'http://127.0.0.1/flutter_api';
       final response = await http.get(
-        Uri.parse('$baseUrl/get_user_profile.php?user_id=${widget.user.id}'),
-      ).timeout(const Duration(seconds: 5));
+        Uri.parse(
+          '$baseUrl/get_user_profile.php?user_id=${widget.user.id}&role=${widget.user.role}',
+        ),
+      );
 
       if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        if (data['success']) {
-          final user = data['user'];
+        final json = jsonDecode(response.body);
+
+        if (json['success'] == true && json['data'] != null) {
+          final data = json['data'];
+
           setState(() {
-            _namaController.text = user['name'] ?? '';
-            _emailController.text = user['email'] ?? '';
-            _nimController.text = user['nip'] ?? '';
-            _jurusanController.text = user['jurusan'] ?? '';
-            _semesterController.text = user['semester'] ?? '';
+            _namaController.text = data['nama'] ?? '';
+            _emailController.text = widget.user.email;
+            _nimController.text = data['nim'] ?? '';
+            _jurusanController.text = data['jurusan'] ?? '';
+            _semesterController.text = data['semester'] ?? '';
             _isLoading = false;
           });
-          return;
+        } else {
+          _isLoading = false;
         }
       }
-      
-      // Fallback: load local data if API fails
-      _loadLocalData();
     } catch (e) {
-      // Fallback: load local data if API fails
-      _loadLocalData();
-    }
-  }
-
-  // ================= LOAD LOCAL DATA (FALLBACK) =================
-  void _loadLocalData() async {
-    try {
-      final data = await DataManager.loadProfil();
-
-      setState(() {
-        _namaController.text = widget.user.name;
-        _emailController.text = widget.user.email;
-        _nimController.text = data.nim;
-        _jurusanController.text = data.jurusan;
-        _semesterController.text = data.semester;
-        _isLoading = false;
-      });
-    } catch (e) {
-      setState(() => _isLoading = false);
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Gagal memuat profil')),
-        );
-      }
+      _isLoading = false;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Gagal memuat profil')),
+      );
     }
   }
 
   // ================= SAVE PROFIL =================
-  Future<void> _saveData() async {
+  Future<void> _saveProfil() async {
     try {
-      final baseUrl = 'http://127.0.0.1/flutter_api';
-      
       final response = await http.post(
         Uri.parse('$baseUrl/update_user_profile.php'),
         body: {
           'user_id': widget.user.id.toString(),
-          'name': _namaController.text,
-          'nip': _nimController.text,
+          'role': widget.user.role,
+          'nama': _namaController.text,
+          'nim': _nimController.text,
           'jurusan': _jurusanController.text,
           'semester': _semesterController.text,
         },
       );
 
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        if (data['success']) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Profil berhasil disimpan')),
-          );
-        }
+      final json = jsonDecode(response.body);
+
+      if (json['success'] == true) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Profil berhasil disimpan')),
+        );
+      } else {
+        throw Exception('Gagal menyimpan');
       }
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gagal menyimpan profil: $e')),
+        SnackBar(content: Text('Gagal menyimpan profil')),
       );
     }
   }
@@ -147,68 +128,61 @@ class _ProfilPageState extends State<ProfilPage> {
         actions: [
           IconButton(
             icon: const Icon(Icons.save),
-            onPressed: _saveData,
+            onPressed: _saveProfil,
           ),
         ],
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [Colors.white, Color(0xFFE3F2FD)],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-          ),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                const CircleAvatar(
-                  radius: 50,
-                  backgroundColor: Color(0xFF7494EC),
-                  child: Icon(Icons.person, size: 50, color: Colors.white),
-                ),
-                const SizedBox(height: 20),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              const CircleAvatar(
+                radius: 50,
+                backgroundColor: Colors.blue,
+                child: Icon(Icons.person, size: 50, color: Colors.white),
+              ),
+              const SizedBox(height: 20),
 
-                TextField(
-                  controller: _namaController,
-                  decoration: const InputDecoration(
-                    labelText: 'Nama',
-                    prefixIcon: Icon(Icons.person),
-                  ),
+              TextField(
+                controller: _namaController,
+                decoration: const InputDecoration(
+                  labelText: 'Nama',
+                  prefixIcon: Icon(Icons.person),
                 ),
-                const SizedBox(height: 10),
+              ),
+              const SizedBox(height: 10),
 
-                TextField(
-                  controller: _emailController,
-                  decoration: const InputDecoration(
-                    labelText: 'Email',
-                    prefixIcon: Icon(Icons.email),
-                  ),
-                  readOnly: true,
+              TextField(
+                controller: _emailController,
+                readOnly: true,
+                decoration: const InputDecoration(
+                  labelText: 'Email',
+                  prefixIcon: Icon(Icons.email),
                 ),
-                const SizedBox(height: 10),
+              ),
+              const SizedBox(height: 10),
 
-                TextField(
-                  controller: _nimController,
-                  decoration: InputDecoration(
-                    labelText:
-                        widget.user.role == 'dosen' ? 'NIP' : 'NIM',
-                    prefixIcon: const Icon(Icons.badge),
-                  ),
+              TextField(
+                controller: _nimController,
+                decoration: InputDecoration(
+                  labelText:
+                      widget.user.role == 'dosen' ? 'NIP' : 'NIM',
+                  prefixIcon: const Icon(Icons.badge),
                 ),
-                const SizedBox(height: 10),
+              ),
+              const SizedBox(height: 10),
 
-                TextField(
-                  controller: _jurusanController,
-                  decoration: const InputDecoration(
-                    labelText: 'Jurusan',
-                    prefixIcon: Icon(Icons.school),
-                  ),
+              TextField(
+                controller: _jurusanController,
+                decoration: const InputDecoration(
+                  labelText: 'Jurusan / Prodi',
+                  prefixIcon: Icon(Icons.school),
                 ),
-                const SizedBox(height: 10),
+              ),
+              const SizedBox(height: 10),
 
+              if (widget.user.role == 'mahasiswa')
                 TextField(
                   controller: _semesterController,
                   decoration: const InputDecoration(
@@ -216,8 +190,7 @@ class _ProfilPageState extends State<ProfilPage> {
                     prefixIcon: Icon(Icons.calendar_today),
                   ),
                 ),
-              ],
-            ),
+            ],
           ),
         ),
       ),

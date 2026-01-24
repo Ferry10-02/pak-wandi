@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 
 class DosenPage extends StatefulWidget {
   const DosenPage({super.key});
@@ -8,46 +10,53 @@ class DosenPage extends StatefulWidget {
 }
 
 class _DosenPageState extends State<DosenPage> {
-  final List<Map<String, String>> dosenList = [
-    {
-      'nama': 'Dr. Budi Santoso',
-      'mata_kuliah': 'Pemrograman Mobile',
-      'email': 'budi.santoso@univ.ac.id',
-      'telepon': '081234567890',
-      'ruangan': 'A-204'
-    },
-    {
-      'nama': 'Prof. Siti Nurhaliza',
-      'mata_kuliah': 'Database Management',
-      'email': 'siti.nurhaliza@univ.ac.id',
-      'telepon': '081234567891',
-      'ruangan': 'B-105'
-    },
-    {
-      'nama': 'Dr. Ahmad Wijaya',
-      'mata_kuliah': 'Web Development',
-      'email': 'ahmad.wijaya@univ.ac.id',
-      'telepon': '081234567892',
-      'ruangan': 'C-301'
-    },
-    {
-      'nama': 'Ir. Rina Suryani',
-      'mata_kuliah': 'System Analysis',
-      'email': 'rina.suryani@univ.ac.id',
-      'telepon': '081234567893',
-      'ruangan': 'A-105'
-    },
-    {
-      'nama': 'Dr. Hendra Kusuma',
-      'mata_kuliah': 'Network Security',
-      'email': 'hendra.kusuma@univ.ac.id',
-      'telepon': '081234567894',
-      'ruangan': 'B-204'
-    },
-  ];
+  List<Map<String, dynamic>> dosenList = [];
+  bool isLoading = true;
+
+  final String baseUrl = 'http://10.0.2.2/flutter_api';
+
+  @override
+  void initState() {
+    super.initState();
+    fetchDosen();
+  }
+
+  // ================= FETCH DOSEN =================
+  Future<void> fetchDosen() async {
+    try {
+      final response =
+          await http.get(Uri.parse('$baseUrl/get_dosen.php'));
+
+      if (response.statusCode == 200) {
+        final decoded = json.decode(response.body);
+        setState(() {
+          dosenList = List<Map<String, dynamic>>.from(decoded);
+          isLoading = false;
+        });
+      } else {
+        throw Exception('Gagal load data dosen');
+      }
+    } catch (e) {
+      setState(() {
+        isLoading = false;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    if (isLoading) {
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    if (dosenList.isEmpty) {
+      return const Scaffold(
+        body: Center(child: Text('Data dosen kosong')),
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Daftar Dosen'),
@@ -55,13 +64,13 @@ class _DosenPageState extends State<DosenPage> {
         elevation: 0,
       ),
       body: ListView.builder(
-        padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
         itemCount: dosenList.length,
         itemBuilder: (context, index) {
           final dosen = dosenList[index];
           return Card(
             elevation: 3,
-            margin: const EdgeInsets.symmetric(vertical: 6.0),
+            margin: const EdgeInsets.symmetric(vertical: 6),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
             ),
@@ -69,7 +78,7 @@ class _DosenPageState extends State<DosenPage> {
               leading: CircleAvatar(
                 backgroundColor: Colors.blue.shade600,
                 child: Text(
-                  dosen['nama']![0],
+                  dosen['nama'][0],
                   style: const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
@@ -77,14 +86,14 @@ class _DosenPageState extends State<DosenPage> {
                 ),
               ),
               title: Text(
-                dosen['nama'] ?? '',
+                dosen['nama'],
                 style: const TextStyle(
                   fontWeight: FontWeight.w600,
                   fontSize: 14,
                 ),
               ),
               subtitle: Text(
-                dosen['mata_kuliah'] ?? '',
+                dosen['mata_kuliah'],
                 style: TextStyle(
                   color: Colors.grey.shade600,
                   fontSize: 12,
@@ -92,28 +101,28 @@ class _DosenPageState extends State<DosenPage> {
               ),
               children: [
                 Padding(
-                  padding: const EdgeInsets.all(16.0),
+                  padding: const EdgeInsets.all(16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _buildContactItem(
                         icon: Icons.email,
                         label: 'Email',
-                        value: dosen['email'] ?? '-',
+                        value: dosen['email'],
                         color: Colors.blue,
                       ),
                       const SizedBox(height: 10),
                       _buildContactItem(
                         icon: Icons.phone,
                         label: 'Telepon',
-                        value: dosen['telepon'] ?? '-',
+                        value: dosen['telepon'],
                         color: Colors.green,
                       ),
                       const SizedBox(height: 10),
                       _buildContactItem(
                         icon: Icons.room,
                         label: 'Ruangan',
-                        value: dosen['ruangan'] ?? '-',
+                        value: dosen['ruangan'],
                         color: Colors.orange,
                       ),
                       const SizedBox(height: 12),
@@ -127,8 +136,8 @@ class _DosenPageState extends State<DosenPage> {
                             onTap: () {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text('Email ${dosen['nama']}'),
-                                  duration: const Duration(seconds: 2),
+                                  content:
+                                      Text('Email ${dosen['nama']}'),
                                 ),
                               );
                             },
@@ -140,8 +149,8 @@ class _DosenPageState extends State<DosenPage> {
                             onTap: () {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text('Hubungi ${dosen['nama']}'),
-                                  duration: const Duration(seconds: 2),
+                                  content:
+                                      Text('Hubungi ${dosen['nama']}'),
                                 ),
                               );
                             },
@@ -159,6 +168,7 @@ class _DosenPageState extends State<DosenPage> {
     );
   }
 
+  // ================= UI HELPERS =================
   Widget _buildContactItem({
     required IconData icon,
     required String label,
@@ -188,8 +198,6 @@ class _DosenPageState extends State<DosenPage> {
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                 ),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
               ),
             ],
           ),
@@ -210,7 +218,8 @@ class _DosenPageState extends State<DosenPage> {
         onTap: onTap,
         borderRadius: BorderRadius.circular(8),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          padding:
+              const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8),
             border: Border.all(color: color.withOpacity(0.3)),

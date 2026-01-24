@@ -44,25 +44,36 @@ class User {
 // ================= MATA KULIAH =================
 class MataKuliah {
   final int id;
-  final String nama;
+  final String kodeMk;
+  final String namaMk;
+  final int sks;
 
   MataKuliah({
     required this.id,
-    required this.nama,
+    required this.kodeMk,
+    required this.namaMk,
+    required this.sks,
   });
 
   factory MataKuliah.fromJson(Map<String, dynamic> json) {
     return MataKuliah(
-      id: int.tryParse(json['id']?.toString() ?? '0') ?? 0,
-      nama: json['nama']?.toString() ?? '',
+      id: int.parse(json['id'].toString()),
+      kodeMk: json['kode_mk'].toString(),
+      namaMk: json['nama_mk'].toString(),
+      sks: int.parse(json['sks'].toString()),
     );
   }
 
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'nama': nama,
-      };
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'kode_mk': kodeMk,
+      'nama_mk': namaMk,
+      'sks': sks,
+    };
+  }
 }
+
 
 // ================= JADWAL =================
 class Jadwal {

@@ -118,7 +118,7 @@ class _InputMKPageState extends State<InputMKPage> {
                       color: const Color(0xFF7494EC),
                       child: ListTile(
                         title: Text(
-                          _mataKuliah[index].nama,
+                          _mataKuliah[index].namaMk,
                           style: const TextStyle(color: Colors.white),
                         ),
                       ),
