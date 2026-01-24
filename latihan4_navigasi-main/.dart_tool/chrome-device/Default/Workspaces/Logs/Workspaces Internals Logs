@@ -1,0 +1,5 @@
+{"logTime": "0124/133913", {"lineNo":0,"logLevel":2,"message":"MaybeOrchestrateMigration: MaybeOrchestrateMigration","source":"Workspace Migration","timestamp":"2026-01-24T13:39:13.223Z"}}
+{"logTime": "0124/133913", {"lineNo":0,"logLevel":2,"message":"Migrate_FeatureCheck: Migrate_FeatureCheck","source":"Workspace Migration","timestamp":"2026-01-24T13:39:13.224Z"}}
+{"logTime": "0124/133913", {"lineNo":0,"logLevel":2,"message":"Migrate_FeatureCheck: Spaceworks not enabled, ineligible for migration","source":"Workspace Migration","timestamp":"2026-01-24T13:39:13.224Z"}}
+{"logTime": "0124/133913", {"lineNo":0,"logLevel":2,"message":"MaybeOrchestrateMigration: ~MaybeOrchestrateMigration","source":"Workspace Migration","timestamp":"2026-01-24T13:39:13.224Z"}}
+{"logTime": "0124/134527", {"lineNo":0,"logLevel":2,"message":"WorkspaceManager: count of workspaces on close: 0","source":"Fluid Local Collaborator","timestamp":"2026-01-24T13:45:27.602Z"}}

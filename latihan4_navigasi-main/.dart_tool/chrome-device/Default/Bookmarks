@@ -1,0 +1,193 @@
+{
+   "checksum": "984dc06634dbfa17888a8b68dc4e896c",
+   "roots": {
+      "bookmark_bar": {
+         "children": [ {
+            "date_added": "13407922508513043",
+            "date_last_used": "13412507951119831",
+            "guid": "f6e474cf-af40-4887-b1e1-e1ba3ad761d0",
+            "id": "6",
+            "name": "Laragon",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://laragon.org/key",
+            "visit_count": 2
+         }, {
+            "date_added": "13408788550952169",
+            "date_last_used": "0",
+            "guid": "3149fe6c-f358-4ecd-8163-f5c09e8a1f96",
+            "id": "7",
+            "name": "gpt",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "edge://newtab/",
+            "visit_count": 1
+         }, {
+            "children": [ {
+               "date_added": "13409336628332313",
+               "date_last_used": "0",
+               "guid": "baf5608c-9cd3-485c-8e4c-02307e5e1484",
+               "id": "9",
+               "name": "canva - Mencari",
+               "show_icon": false,
+               "source": "sync",
+               "type": "url",
+               "url": "https://www.bing.com/search?pglt=299&q=canva&cvid=42448c75650047f2a60926311d505289&gs_lcrp=EgRlZGdlKgYIABBFGDsyBggAEEUYOzIGCAEQABhAMgYIAhAAGEAyBggDEAAYQDIGCAQQABhAMgYIBRBFGDwyBggGEEUYPDIGCAcQRRg8MgYICBBFGDzSAQgyNDcxajBqMagCALACAA&FORM=ANNTA1&adppc=EDGEESS&PC=U531&dayref=1",
+               "visit_count": 0
+            }, {
+               "date_added": "13409336628334455",
+               "date_last_used": "0",
+               "guid": "00c06201-1604-462e-b7d3-28979018d9bc",
+               "id": "10",
+               "name": "Beranda - Canva",
+               "show_icon": false,
+               "source": "sync",
+               "type": "url",
+               "url": "https://www.canva.com/",
+               "visit_count": 0
+            }, {
+               "date_added": "13409336628335792",
+               "date_last_used": "0",
+               "guid": "6f9172de-2c13-4aee-a778-14bd1db154c4",
+               "id": "11",
+               "name": "KERNADEN - Situs Web",
+               "show_icon": false,
+               "source": "sync",
+               "type": "url",
+               "url": "https://www.canva.com/design/DAG6OlqNhHc/bFBIL6zqjzmIyUBd9H8Tgg/edit",
+               "visit_count": 0
+            }, {
+               "date_added": "13409336628336520",
+               "date_last_used": "13409679993711705",
+               "guid": "aaea2605-2e54-4869-94d1-9a98f115adaa",
+               "id": "12",
+               "name": "Hapus Latar Belakang dari Gambar – remove.bg",
+               "show_icon": false,
+               "source": "sync",
+               "type": "url",
+               "url": "https://www.remove.bg/id/upload",
+               "visit_count": 1
+            }, {
+               "date_added": "13409336628338545",
+               "date_last_used": "0",
+               "guid": "c4e7a952-9094-4ea2-b1e0-08e0c7d77d40",
+               "id": "13",
+               "name": "chat gpt - Mencari",
+               "show_icon": false,
+               "source": "sync",
+               "type": "url",
+               "url": "https://www.bing.com/search?pglt=299&q=chat+gpt&cvid=4cfc58fbb07a4f35af6c736e5737c879&gs_lcrp=EgRlZGdlKgYIARBFGDsyCQgAEEUYPBj5BzIGCAEQRRg7MgYIAhAAGEAyBggDEAAYQDIGCAQQRRg5MgYIBRAAGEAyBggGEEUYPDIGCAcQRRg8MgYICBBFGDzSAQg0MTY4ajBqMagCALACAA&FORM=ANNTA1&adppc=EDGEESS&PC=U531&ntref=1&dayref=1",
+               "visit_count": 0
+            }, {
+               "date_added": "13409336628339120",
+               "date_last_used": "0",
+               "guid": "092bab60-4a16-49d0-ae8c-ea78ea6109b7",
+               "id": "14",
+               "name": "Template Figma Pengukur Stres",
+               "show_icon": false,
+               "source": "sync",
+               "type": "url",
+               "url": "https://chatgpt.com/c/69319a8a-d4ac-8320-8a55-0f85426cf992",
+               "visit_count": 0
+            }, {
+               "date_added": "13409336628339672",
+               "date_last_used": "0",
+               "guid": "7cca8a9a-964e-447d-ace7-4243b416350f",
+               "id": "15",
+               "name": "YT - Mencari",
+               "show_icon": false,
+               "source": "sync",
+               "type": "url",
+               "url": "https://www.bing.com/search?pglt=299&q=YT&cvid=4ca3d5b0a1e646d1b3c2e21fc29cf527&gs_lcrp=EgRlZGdlKgYIABBFGDsyBggAEEUYOzIGCAEQRRg7MgYIAhBFGDsyBggDEAAYQDIGCAQQABhAMgYIBRAAGEAyBggGEAAYQDIGCAcQABhAMgYICBAAGEDSAQc2OTdqMGoxqAIAsAIA&FORM=ANNTA1&adppc=EDGEESS&PC=U531",
+               "visit_count": 0
+            }, {
+               "date_added": "13409336628340252",
+               "date_last_used": "0",
+               "guid": "3c0714b4-9594-4b3a-b999-34334a457ae3",
+               "id": "16",
+               "name": "figma - Mencari",
+               "show_icon": false,
+               "source": "sync",
+               "type": "url",
+               "url": "https://www.bing.com/search?pglt=299&q=figma&cvid=3eac781dedf045a39c70a8a448c9a092&gs_lcrp=EgRlZGdlKgYIABBFGDsyBggAEEUYOzIGCAEQABhAMgYIAhBFGDsyBggDEAAYQDIGCAQQABhAMgYIBRBFGDwyBggGEEUYPDIGCAcQRRg8MgYICBBFGDzSAQgyNjMxajBqMagCALACAA&FORM=ANNTA1&adppc=EDGEESS&PC=U531",
+               "visit_count": 0
+            }, {
+               "date_added": "13409336628340775",
+               "date_last_used": "0",
+               "guid": "c9027be8-1133-4668-8410-836a859a19fd",
+               "id": "17",
+               "name": "Aplikasi Pengukur Stres – Figma Make",
+               "show_icon": false,
+               "source": "sync",
+               "type": "url",
+               "url": "https://www.figma.com/make/vhXh20uQAJeYYNsw8hwCWE/Aplikasi-Pengukur-Stres?node-id=0-1&p=f&t=I5FW7Ad579N3p4BZ-0",
+               "visit_count": 0
+            }, {
+               "date_added": "13409336628341563",
+               "date_last_used": "0",
+               "guid": "6df7105e-0470-49c7-ab60-ef4bac7b34bf",
+               "id": "18",
+               "name": "Jelajahi Figma Make – Figma Learn - Pusat Bantuan",
+               "show_icon": false,
+               "source": "sync",
+               "type": "url",
+               "url": "https://help.figma.com/hc/en-us/articles/31304412302231-Explore-Figma-Make",
+               "visit_count": 0
+            }, {
+               "date_added": "13409336628342174",
+               "date_last_used": "0",
+               "guid": "ce4b6c5f-8931-46e5-85c7-dba1d0b4953d",
+               "id": "19",
+               "name": "figma - Mencari",
+               "show_icon": false,
+               "source": "sync",
+               "type": "url",
+               "url": "https://www.bing.com/search?pglt=299&q=figma&cvid=67dce6a0226f4b8096ab6aaf4009234f&gs_lcrp=EgRlZGdlKgYIABBFGDsyBggAEEUYOzIGCAEQABhAMgYIAhBFGDsyBggDEAAYQDIGCAQQABhAMgYIBRBFGDwyBggGEEUYPDIGCAcQRRg8MgYICBBFGDzSAQgyNDQ1ajBqMagCALACAA&FORM=ANNTA1&adppc=EDGEESS&PC=U531&ntref=1",
+               "visit_count": 0
+            } ],
+            "date_added": "13409336628330153",
+            "date_last_used": "0",
+            "date_modified": "13409336628342174",
+            "guid": "527e2f68-9769-45b9-8a74-143259ebc615",
+            "id": "8",
+            "name": "figma",
+            "source": "unknown",
+            "type": "folder"
+         } ],
+         "date_added": "13413734950911038",
+         "date_last_used": "0",
+         "date_modified": "13408788550952169",
+         "guid": "0bc5d13f-2cba-5d74-951f-3f233fe6c908",
+         "id": "1",
+         "name": "Bilah favorit",
+         "source": "unknown",
+         "type": "folder"
+      },
+      "other": {
+         "children": [  ],
+         "date_added": "13413734950911038",
+         "date_last_used": "0",
+         "date_modified": "0",
+         "guid": "82b081ec-3dd3-529c-8475-ab6c344590dd",
+         "id": "2",
+         "name": "Favorit lainnya",
+         "source": "unknown",
+         "type": "folder"
+      },
+      "synced": {
+         "children": [  ],
+         "date_added": "13413734950911038",
+         "date_last_used": "0",
+         "date_modified": "0",
+         "guid": "4cf2e351-0e85-532b-bb37-df045d8f8d0f",
+         "id": "3",
+         "name": "Favorit seluler",
+         "source": "unknown",
+         "type": "folder"
+      }
+   },
+   "sync_metadata": "CjEKDgiIgQISCMA4D6ebAQAAEgAqGDJDcGRNRmZGMjdtQnpEbmZBU1RvVlE9PUgDoAYHEq4BCBMSqQEKHE9DTVFPSVd4bnFuc2ZsNnYyT1ppUklxSVF3OD0SJGNlNGI2YzVmLTg5MzEtNDZlNS04NWM3LWRiYTFkMGI0OTUzZBgAIAAoADCp1aLQrjM4mNii0K4zQJjYotCuM0ocWDBiZE0ramplb0FNa0Q1L2tKb1BtYmNBamkwPVogIh7/tDBYUUxWWjBYYXIwdVBmd1hKZDY1SjVhUWE2TT1l9PBLKMI+AmAFEq0BCBISqAEKHEhPczFUZUxMVXlsUmR2eXVuNFU0anBiU1NJUT0SJDZkZjcxMDVlLTA0NzAtNDljNy1hYjYwLWVmNGJhYzdiMzRiZhgAIAAoADCo1aLQrjM49tei0K4zQPbXotCuM0ocUFFkRW9jeE4rY1Vod0crUHFmZjY4WjBTTlRZPVofIh3/aDUzSjZtMTFkS2QxVU9VT0dNM3Ixc1RJNnFFPWUDCmitwj4CYAUSrQEIDxKoAQocS1U1ejd0clNqUExiUDRFbjZZVklMZ0czR1FZPRIkN2NjYThhOWEtOTY0ZS00NDdkLWFjZTctNDI0M2I0MTYzNTBmGAAgACgAMKXVotCuMziS16LQrjNAktei0K4zShxlanhBTEdpMEhFMThRQmxhcSt6d3RCakdSWjA9Wh8iHf16eU0rUmZUZGhzWXNFOE1oNjdPdVJRTkJGNDQ9ZXaFu7XCPgJgBRKtAQgOEqgBChxzRWE5Mm1GbWQ1b2pjdi9vU3R1TkdCSTNETG89EiQwOTJiYWI2MC00YTE2LTQ5ZDAtYWU4Yy1lYTc4ZWE2MTA5YjcYACAAKAAwpNWi0K4zOPTWotCuM0D01qLQrjNKHDNDcDZGZlpGOE01OFVITGhSV3YzbXV5ekJVdz1aHyId+3RhaHV2SE5VcmV2QjJSK1hqdWRQM0ErSjlwQT1loEkd2MI+AmAFEo4BCAESiQEKHHl4Si82ZnZrZWNyN2twNUVRekI0dFdMcGRiRT0SJDg2N2U3NGU4LThjYTEtNWJiYS1iZjg2LTJhMWZmM2FiNWE2MxgAIAAoADDKqaei2zE4ia6notsxQImup6LbMUocYVJDV0xnaEY5YjVJbnFLSUR2dUovanZRa0ZjPVoAZQAAAADCPgJgABKtAQgNEqgBChxybVpQZnAybU1RYUZWQjdKek5SSUhNd1EwekE9EiRjNGU3YTk1Mi05MDk0LTRlYTItYjFlMC0wOGUwYzdkNzdkNDAYACAAKAAwo9Wi0K4zOMnWotCuM0DJ1qLQrjNKHFlMb2FRQjBOajdFUllrUzhxQVRCV1Jjdjl1MD1aHyId93ovVlhUc2NqVG4xeEk1S2tJTncyMEYrTEUvbz1l9PBLKMI+AmAFEq0BCBASqAEKHElFTEV3SXJjd3paaDYvbFhvMEJVb3NvdjVBND0SJDNjMDcxNGI0LTk1OTQtNGIzYS1iOTk5LTM0MzM0YTQ1N2FlMxgAIAAoADCm1aLQrjM4sdei0K4zQLHXotCuM0ocQ1daOHN6RFoxbWU4SDloUW1FN0VxbUtPNWFFPVofIh3+S2FUTWx2bHMySm1veGJYVjRrMnRFcU5jenlBPWV2hbu1wj4CYAUSrAEIBhKnAQocMldZVFBybmsvU0g5ZDdGcFFxQ0dHRmdoSTJnPRIkZjZlNDc0Y2YtYWY0MC00ODg3LWIxZTEtZTFiYTNhZDc2MWQwGAAgACgAML/xvLi6MzjBy/utqTNAwcv7rakzShwrTSt4QXNBNVlSUjhhY3BOanN0b1p6ZG5ZdzA9Wh4iHDFKZ1FhaHI5M0hjQVAzOUZyS2VleHNSbWVsMD1l4gLOBcI+AmAFEq0BCAsSqAEKHGFVNHQwODM4aFFBbmtEeUxBOHI5WkhwYnl0OD0SJDZmOTE3MmRlLTJjMTMtNGFlZS1hNzc4LTE0YmQxZGIxNTRjNBgAIAAoADCh1aLQrjM4idai0K4zQInWotCuM0ocd1FOMmMrdzE2VEsxVVpGM3o4ZGIzWGVnVVBzPVofIh3cZzA5UFppcGE4M0VFbVI3QlRsNEhYQ2ttaVBNPWWh/wCGwj4CYAUSrQEIERKoAQocUkZ0aGQ2ckRNeGJqTGpKU2dSbnNYS2pjMU5RPRIkYzkwMjdiZTgtMTEzMy00NjY4LTg0MTAtODM2YTg1OWExOWZkGAAgACgAMKfVotCuMzjS16LQrjNA0tei0K4zShxJR0lnOFpuQmtkMVJUSU54cWZacXNoR2cwYkE9Wh8iHf9HTGVyaHhaN2VOd3paRFhNRHR6QzB1SnJHamM9ZeZJULbCPgJgBRKtAQgKEqgBChxIalR3c25EY3VLMlRxUmpNR3hpRGFueTFueXc9EiQwMGMwNjIwMS0xNjA0LTQ2MmUtYjdkMy0yODk3OTAxOGQ5YmMYACAAKAAwoNWi0K4zONTVotCuM0DU1aLQrjNKHDl5T2JkSENXcGRmdURkUm1aM1lZL0ZnckJTaz1aHyIduUxGN1JIdUQ4QjIwQnQwZ0tGUzNHQUJLYVUwdz1ldh+O4cI+AmAFEqwBCAkSpwEKHHRyd0h4MkFLR1pwcHhnOTV0ZUhVUVVueDhDcz0SJGJhZjU2MDhjLTljZDMtNDg1Yy04ZTRjLTAyMzA3ZTVlMTQ4NBgAIAAoADCf1aLQrjM4udWi0K4zQLnVotCuM0oceWc2VEFOWkl6VFByMlBpMEZTbmFZSVVrNUxFPVoeIhxzZWF3MG9PNFcvTjNWaVhVbjFFRzZRcmlaa0k9ZfTwSyjCPgJgBRKtAQgMEqgBChxyMExlZDA2M3hPUjRTdUFRczRXMmcxVHprZnM9EiRhYWVhMjYwNS0yZTU0LTQ4NjktOTRkMS05YTk4ZjExNWFkYWEYACAAKAAwoJOo9a8zOKjWotCuM0Co1qLQrjNKHCtwOFY1OXpTbzFLM1BSdlNGVDVjOGc3UjVyVT1aHyId7k9KTUxUYjFCZElLV2ZoY1FNd1Zyekp4TEpLQT1lo+RVHcI+AmAFEq0BCAgSqAEKHERwUWhvQ2ZZbGFzaTdsbHZtQ0pvbXVyNW1ydz0SJDUyN2UyZjY4LTk3NjktNDViOS04YTc0LTE0MzI1OWViYzYxNRgAIAAoADCe1aLQrjM4mtWi0K4zQJrVotCuM0ocQmh4LzBZQkFRSHBxV3hGWlppRTdiZ0VjQUlFPVofIh2yVnBscS9xRGRYTllzN3BZWkh0SHd1M2J2WEJNPWUAAAAAwj4CYAASjgEIAxKJAQocbmpnRHU4OGVDcnZYcDg2cEQ3ZkhHY3FGcDg4PRIkN2U1NTczMDktNzEzMi01YTE0LWI5YmUtODYxMGMxZWU5NDY0GAAgACgAMNCpp6LbMTjfrqei2zFA366notsxShx5ek5CMDFjbjU0QTdjUlUwdVQrL1BnbVR0VW89WgBlAAAAAMI+AmAAEqwBCAcSpwEKHFgrTHVPTkNzcmVETUsxbktGa1VSVktKaThWRT0SJDMxNDlmZTZjLWYzNTgtNGVjZC04MTYzLWY1YzA5ZThhMWY5NhgAIAAoADCB2fjKrDM4vuf4yqwzQL7n+MqsM0ocMWRkNlE4YXB6SGZ4L1ZJWlpDa0NYT1BDeXpjPVoeIhxlQlUxMVdYcG4vVS8waGI3dUpVQW5zQjI5NWs9ZVTVYD7CPgJgBRKOAQgCEokBChxZY1NUb252RVNQd3FDczRMMmNyVmh2NjhMOTg9EiRkN2M2NTJlMy0yMzk2LTVjYmEtOWJiYy1iMDhkMGE5MDBmNzYYACAAKAAwy6mnotsxOKaup6LbMUCmrqei2zFKHG9QVmtod0JSYlY2NUtDV1IyK0lPTkhXb091OD1aAGUAAAAAwj4CYAAwADgA",
+   "version": 1
+}

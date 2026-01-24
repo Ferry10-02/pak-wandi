@@ -1,0 +1,40 @@
+2026-01-24 13:29:11.480: [INFO] VisibilityChanged: 0
+2026-01-24 13:29:11.618: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-01-24 13:29:11.621: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-01-24 13:29:11.626: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-01-24 13:29:11.629: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-01-24 13:29:11.633: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-01-24 13:29:11.637: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-01-24 13:29:11.640: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-01-24 13:29:11.644: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-01-24 13:29:11.648: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-01-24 13:29:11.652: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-01-24 13:29:11.655: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-01-24 13:29:11.682: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-01-24 13:29:11.682: [INFO] OnDoneLoading sync enabled: 0
+2026-01-24 13:29:11.688: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-01-24 13:29:19.118: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-01-24 13:29:19.133: [INFO] Primary account changed.
+2026-01-24 13:29:19.133: [INFO] OnPrimaryAccountChanged PrimaryAccountChangeEvent::Type::kSet
+2026-01-24 13:29:19.143: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-01-24 13:29:19.306: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-01-24 13:29:23.894: [INFO] VisibilityChanged: 1
+2026-01-24 13:29:24.027: [INFO] BookmarkNodeAdded, ABU: 0
+2026-01-24 13:29:24.028: [INFO] BookmarkNodeAdded, ABU: 0
+2026-01-24 13:29:24.029: [INFO] BookmarkNodeAdded, ABU: 0
+2026-01-24 13:29:24.029: [INFO] BookmarkNodeAdded, ABU: 0
+2026-01-24 13:29:24.030: [INFO] BookmarkNodeAdded, ABU: 0
+2026-01-24 13:29:24.030: [INFO] BookmarkNodeAdded, ABU: 0
+2026-01-24 13:29:24.031: [INFO] BookmarkNodeAdded, ABU: 0
+2026-01-24 13:29:24.031: [INFO] BookmarkNodeAdded, ABU: 0
+2026-01-24 13:29:24.032: [INFO] BookmarkNodeAdded, ABU: 0
+2026-01-24 13:29:24.033: [INFO] BookmarkNodeAdded, ABU: 0
+2026-01-24 13:29:24.033: [INFO] BookmarkNodeAdded, ABU: 0
+2026-01-24 13:29:24.034: [INFO] BookmarkNodeAdded, ABU: 0
+2026-01-24 13:29:24.034: [INFO] BookmarkNodeAdded, ABU: 0
+2026-01-24 13:29:24.035: [INFO] BookmarkNodeAdded, ABU: 0
+2026-01-24 13:29:59.304: [INFO] Sync initialization duration: 39267ms
+2026-01-24 13:36:41.473: [INFO] VisibilityChanged: 0
+2026-01-24 13:38:28.950: [INFO] OnDoneLoading sync enabled: 1
+2026-01-24 13:38:42.524: [INFO] Sync initialization duration: 3843ms
+2026-01-24 13:45:27.291: [INFO] VisibilityChanged: 0
